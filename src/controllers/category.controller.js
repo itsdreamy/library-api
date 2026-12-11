@@ -8,8 +8,8 @@ const parseId = (rawId) => {
 };
 
 export const index = async (req, res) => {
-    const page = Math.max(1, Number(req.query.page || 1));
-    res.json(await categoryService.listCategories({ q: req.query.q }));
+    const page = Math.max(1, Number(req.query.page) || 1);
+    res.json(await categoryService.listCategories({ q: req.query.q, page }));
 };
 
 export const show = async (req, res) => {

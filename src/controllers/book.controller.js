@@ -8,7 +8,7 @@ const parseId = (rawId) => {
 };
 
 export const index = async (req, res) => {
-    const page = Math.max(1, Number(req.query.page || 1));
+    const page = Math.max(1, Number(req.query.page) || 1);
     res.json(await bookService.listBooks({ q: req.query.q, page }));
 };
 
@@ -21,5 +21,5 @@ export const store = async (req, res) => {
 };
 
 export const update = async (req, res) => {
-    res.json(await bookService.updateBook(parseId(req.params.id), req.body));
+    res.json(await bookService.replaceBook(parseId(req.params.id), req.body));
 };

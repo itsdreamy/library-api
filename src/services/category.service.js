@@ -15,12 +15,12 @@ export const listCategories = async ({ q = '', page = 1, size = 20}) => {
     return {data, meta: {page, size, total}};
 };
 
-export const getMember = async (id) => {
-    const member = await prisma.member.findUnique({ where: { id } });
-    if (!member) throw new HttpError(404, 'Member not found');
-    return member;
+export const getCategory = async (id) => {
+    const category = await prisma.category.findUnique({ where: { id } });
+    if (!category) throw new HttpError(404, 'Category not found');
+    return category;
 };
 
-export const createMember = (data) => prisma.member.create({ data });
+export const createCategory = (data) => prisma.category.create({ data });
 
-export const replaceMember = (id, data) => prisma.member.update({ where: { id }, data });
+export const replaceCategory = (id, data) => prisma.category.update({ where: { id }, data });
